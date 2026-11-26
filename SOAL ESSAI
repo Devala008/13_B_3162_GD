@@ -1,0 +1,16 @@
+Soal:
+1. Berdasarkan studi kasus Soal No. 1, jelaskan mengapa kode awal melanggar Liskov Substitution Principle 
+(perhatikan method hitungLembur() pada class Magang) dan bagaimana pemisahan kontrak KaryawanTetap dan KaryawanMagang memperbaikinya!
+
+2. Berdasarkan studi kasus Soal No. 2, jelaskan bagaimana Interface Segregation Principle diterapkan melalui applyCapabilities(), 
+lalu jelaskan apa yang terjadi jika ketiga kemampuan disatukan dalam satu class induk (fat interface) yang diwarisi TabletWifi dan PonselJadul!
+
+Jawaban:
+1.Kode awal melanggar LSP karena class Magang mewarisi method hitungLembur() dari Karyawan, 
+tetapi method tersebut justru menghasilkan error. Hal ini membuat Magang tidak dapat menggantikan Karyawan dengan baik. 
+Perbaikannya adalah memisahkan KaryawanTetap yang memiliki hitungLembur() dan KaryawanMagang yang memiliki terimaUangSaku(), 
+sehingga setiap class hanya memiliki perilaku yang sesuai.
+
+2.ISP diterapkan dengan memisahkan kemampuan kamera, internet, dan telepon, lalu memberikan kemampuan yang sesuai melalui applyCapabilities(). 
+TabletWifi hanya memiliki kamera dan internet, sedangkan PonselJadul hanya memiliki telepon. Jika ketiganya disatukan dalam satu fat interface, 
+setiap class akan memiliki method yang sebenarnya tidak dibutuhkan.
